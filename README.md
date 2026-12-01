@@ -238,7 +238,7 @@ For most RAG users: **don't train a Memory model.** First close the gap to Perfe
 
 - Python with [`uv`](https://github.com/astral-sh/uv)
 - [`chromadb`](https://www.trychroma.com/) for the vector index
-- [`anthropic`](https://github.com/anthropics/anthropic-sdk-python) for Generator, Executive and judge
+- [OpenRouter](https://openrouter.ai) through the [`openai`](https://github.com/openai/openai-python) client for Generator, Executive and judge (one key for Claude and open models)
 - [`mlx-lm`](https://github.com/ml-explore/mlx-lm) to fully fine-tune a small Memory model on Apple Silicon (Qwen2.5-0.5B fits in 16 GB; the paper's smallest was 1.5B)
 
 ## Citation

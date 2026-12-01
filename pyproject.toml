@@ -4,5 +4,5 @@ version = "0.1.0"
 description = "Experiments testing MeMo (Memory as a Model) against RAG"
 requires-python = ">=3.12"
 dependencies = [
-    "anthropic>=2.15.0",
+    "openai>=3.61.0",
 ]

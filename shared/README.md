@@ -36,4 +36,4 @@ Every results table includes:
 - [x] Corpus: 15 documents about Kestrel Finance, a fictional lender, and its legal operations.
 - [x] Questions: 40 total. Dev: 3 fact, 2 reverse, 3 cross, 2 unanswerable. Test: 11 fact, 6 reverse, 9 cross, 4 unanswerable. Project 3 will add more unanswerable questions.
 - [x] Grader: `judge.py`. Not yet checked by hand against 20 answers.
-- [x] No-context and gold-docs rows: `uv run python -m shared.baselines test` (needs `ANTHROPIC_API_KEY`). Not run yet.
+- [x] No-context and gold-docs rows: `uv run python -m shared.baselines test` (needs `OPENROUTER_API_KEY`). Not run yet.

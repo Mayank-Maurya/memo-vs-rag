@@ -1,14 +1,16 @@
-"""Shared helpers used by every project: load the corpus and questions, call Claude."""
+"""Shared helpers used by every project: load the corpus and questions, call a model."""
 
 import json
+import os
 from pathlib import Path
 
-import anthropic
+from openai import OpenAI
 
-MODEL = "claude-opus-5-5"
+# OpenRouter model IDs are provider/model; one key reaches Claude and open models like Qwen.
+MODEL = "anthropic/claude-opus-5.5"
 HERE = Path(__file__).parent
 
-client = anthropic.Anthropic()
+client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=os.environ.get("OPENROUTER_API_KEY"))
 
 
 def load_corpus() -> dict[str, str]:
@@ -24,17 +26,17 @@ def load_questions(split: str | None = None) -> list[dict]:
 
 
 def ask(prompt: str, system: str, effort: str = "medium") -> str:
-    """Send one user message to Claude and return the text of the reply."""
-    response = client.beta.messages.create(
+    """Send one user message through OpenRouter and return the text of the reply."""
+    response = client.chat.completions.create(
         model=MODEL,
         max_tokens=16000,
-        system=system,
-        output_config={"effort": effort},
-        # If a safety classifier declines, the API retries on a fallback model.
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
-        messages=[{"role": "user", "content": prompt}],
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user", "content": prompt},
+        ],
+        extra_body={"reasoning": {"effort": effort, "exclude": True}},
     )
-    if response.stop_reason == "refusal":
-        raise RuntimeError(f"Claude declined: {response.stop_details}")
-    return "".join(b.text for b in response.content if b.type == "text").strip()
+    choice = response.choices[0]
+    if not choice.message.content:
+        raise RuntimeError(f"Empty reply (finish_reason={choice.finish_reason})")
+    return choice.message.content.strip()
