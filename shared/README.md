@@ -33,4 +33,7 @@ Every results table includes:
 
 ## Status
 
-Not built yet.
+- [x] Corpus: 15 documents about Kestrel Finance, a fictional lender, and its legal operations.
+- [x] Questions: 40 total. Dev: 3 fact, 2 reverse, 3 cross, 2 unanswerable. Test: 11 fact, 6 reverse, 9 cross, 4 unanswerable. Project 3 will add more unanswerable questions.
+- [ ] Grader
+- [ ] No-context and gold-docs rows
